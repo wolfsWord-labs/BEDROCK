@@ -1,0 +1,12 @@
+# BEDROCK - Biologically Effective Dose Research & Open Computation Kit
+#
+# Install with:  pip install -r requirements.txt
+
+pandas>=1.5
+numpy>=1.23
+openpyxl>=3.0.7   # lets pandas read and write .xlsx; pandas needs 3.0.7 or later
+xlrd>=2.0         # only for old .xls files
+
+# Reads core/bedrockConfig.yaml, which the calculators read whenever it is there.
+# Without PyYAML, run them with --config '' on the constants built into each module.
+PyYAML>=6.0.1

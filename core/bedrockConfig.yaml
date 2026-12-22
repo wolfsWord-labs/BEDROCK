@@ -1,0 +1,91 @@
+# BEDROCK - Biologically Effective Dose Research & Open Computation Kit
+# Shared scientific constants
+#
+# All three calculators read this one file, so a constant changed here is
+# changed for the whole kit. Every module also falls back to the same values
+# built into its own DEFAULTS block, so the modules still run if this file is
+# missing or renamed - it is a convenience, not a requirement.
+#
+# Precedence, lowest to highest:
+#     built-in DEFAULTS  <  this file  <  command line
+#
+# So a value set here is used every run without retyping it, and a one-off run
+# can still depart from it:
+#
+#     python bedrockVoxel.py --input ./input --alphaBetaRatio 3.0
+#
+# Input and output paths can be set here too, but they usually change every
+# run and belong on the command line.
+#
+# The section headings below are only there to group things for a reader. A
+# setting is found wherever it sits.
+
+constants:
+
+  # The four values below are the biphasic fit of Pop et al. (2000, Table 2) to
+  # rat spinal cord: Radiother Oncol 2000;55(3):301-15,
+  # doi:10.1016/S0167-8140(00)00205-X.  A run on all four prints that paper with
+  # the references to cite; a run on any other value does not, and that value is
+  # cited from wherever it was taken.  Two BEDs are comparable only when all four
+  # constants they were obtained with are the same.
+
+  # alpha/beta ratio of the tissue being modelled: the ratio of the linear to
+  # the quadratic term of the LQ model. Being a ratio, it carries no unit.
+  # It also fixes the unit of the answer, which is BED in Gy2.47 at this value.
+  alphaBetaRatio: 2.47
+
+  # c, the partition coefficient: the weight of the slow repair component
+  # relative to the fast one. The fast component then carries 1 / (1 + c) and
+  # the slow one c / (1 + c), the partition stated by Hopewell et al. (2013) and
+  # by Jones & Hopewell (2019, appendix A), after Millar et al. (2015). With
+  # c = 0.98 the fast component weighs 0.505 and the slow one 0.495.
+  partitionCoefficient: 0.98
+
+  # Half-life of the fast sublethal-damage repair component, in hours.
+  fastRepairHalfLife: 0.19
+
+  # Half-life of the slow sublethal-damage repair component, in hours.
+  slowRepairHalfLife: 2.16
+
+  # Beam-off time between two shots, in SECONDS, used only when the input does
+  # not state one. In bedrockVoxel a gap written on one shot carries down to the
+  # shots below it until another is written; this default is taken by the shots
+  # above the first written gap, and by every shot of a file that gives none.
+  # bedrockApproximatedBed uses it to rebuild a missing totalTime.
+  # Not used by bedrockSingleShot, which models one uninterrupted exposure.
+  # 3.5 s: on the Perfexion the couch repositioning (< 3 s) and the collimator
+  # setup (< 3 s) take place at the same time (Petti), and the time between
+  # iso-centres on Perfexion and Icon is 0.04-0.1 min, 2.4-6 s (Tuleasca et al.
+  # 2022).
+  defaultInterval: 3.5
+
+
+units:
+
+  # The unit a time column is in when its header does not say. A header may
+  # always override this per column by carrying a unit token, as in
+  # "beamOnTime_sec" or "interval_min".
+  #
+  # Accepted values: seconds, minutes, hours, or s, sec, min, h, hr (and their
+  # plurals), the same words a header's unit token may use
+
+  # beamOnTime - bedrockSingleShot, bedrockApproximatedBed
+  beamOnTimeUnit: minutes
+
+  # timeFraction - bedrockVoxel, and the shot lists of bedrockApproximatedBed
+  timeFractionUnit: minutes
+
+  # interval - bedrockVoxel
+  intervalUnit: seconds
+
+  # totalTime - bedrockApproximatedBed
+  totalTimeUnit: minutes
+
+
+results:
+
+  # Which of the input's own columns are copied into the results file.
+  # 'all' keeps every column that is not itself a calculated one; alternatively
+  # give a comma separated list, e.g. 'PatientID, BeamOnTime, Notes'.
+  # Used by bedrockSingleShot and bedrockApproximatedBed.
+  carry: all

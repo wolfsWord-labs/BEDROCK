@@ -1,0 +1,181 @@
+cff-version: 1.2.0
+message: >-
+  Please cite, for the module you used: the paper in which its method was
+  used, the paper its equation comes from (both listed under references below, each marked
+  with the module it belongs to) and this entry, for the software; and, when
+  the default constants were used, Pop et al. (2000), also listed below. Every
+  module prints its list, numbered, when it finishes a run.
+title: "BEDROCK: Biologically Effective Dose Research & Open Computation Kit"
+abstract: >-
+  Three calculators for the biologically effective dose of radiosurgery
+  treatments delivered slowly enough that sublethal damage repair during and
+  between exposures cannot be ignored: one continuous exposure, a sequence of
+  shots at a single voxel, and a whole-plan approximation over n iso-centres.
+  Each also gives the single-fraction equivalent dose of every BED.
+type: software
+authors:
+  - family-names: Sozer
+    given-names: Alperen
+    email: a.sozer.md@gmail.com
+    orcid: "https://orcid.org/0000-0001-6475-7094"
+license: AGPL-3.0-or-later
+version: 1.0.0
+repository-code: "https://github.com/wolfsWord-labs/BEDROCK"
+date-released: 2026-12-22
+# The launcher reads the doi from here; the modules and the README give the same
+# one (tests/verifyBedrock.py checks it).
+doi: 10.5281/zenodo.25533112
+keywords:
+  - biologically effective dose
+  - radiosurgery
+  - radiobiology
+  - incomplete repair
+  - gamma knife
+
+references:
+  - type: article
+    title: >-
+      Beyond the physical dose: implications of biologically effective dose
+      variations in the stereotactic radiosurgical treatment of trigeminal
+      neuralgia
+    authors:
+      - family-names: Sozer
+        given-names: Alperen
+      - family-names: Cahill
+        given-names: Julian
+      - family-names: Waterworth
+        given-names: Alan
+      - family-names: Bhattacharyya
+        given-names: Debapriya
+    journal: Journal of Neurosurgery
+    year: 2026
+    volume: 144
+    start: 1134
+    end: 1144
+    doi: 10.3171/2025.8.JNS251168
+    notes: Cite this when using bedrockSingleShot.py.
+
+  - type: article
+    title: >-
+      Radioneuromodulation of nucleus accumbens for addiction: the first animal
+      study
+    authors:
+      - family-names: Sozer
+        given-names: Alperen
+      - family-names: Sahin
+        given-names: Mustafa Caglar
+      - family-names: Sozer
+        given-names: Batuhan
+      - family-names: Sozer
+        given-names: Ekin
+      - family-names: Bayik
+        given-names: Pelin
+      - family-names: Tokgoz
+        given-names: Nil
+      - family-names: Emmez
+        given-names: Hakan
+      - family-names: Kaymaz
+        given-names: Memduh
+      - family-names: Yaman
+        given-names: Mesut Emre
+    journal: World Neurosurgery
+    year: 2024
+    volume: 191
+    start: e779
+    end: e791
+    doi: 10.1016/j.wneu.2024.09.043
+    notes: Cite this when using bedrockVoxel.py.
+
+  - type: article
+    title: >-
+      Biologically effective dose and source age: assessing the complete
+      service cycle of a Gamma Knife device in vestibular schwannoma treatment
+    authors:
+      - family-names: Sozer
+        given-names: Alperen
+      - family-names: Balaban
+        given-names: Zeynep
+      - family-names: Kavakli
+        given-names: Hande
+      - family-names: Kuzucu
+        given-names: Pelin
+      - family-names: Dagli
+        given-names: Ozlem
+      - family-names: Borcek
+        given-names: Alp Ozgun
+      - family-names: Emmez
+        given-names: Hakan
+      - family-names: Kurt
+        given-names: Gokhan
+      - family-names: Karaaslan
+        given-names: Burak
+    journal: Neurosurgical Review
+    year: 2026
+    volume: 49
+    start: "730"
+    doi: 10.1007/s10143-026-04663-6
+    notes: Cite this when using bedrockApproximatedBed.py.
+
+  - type: article
+    title: >-
+      Derivation and application of equations describing the effects of
+      fractionated protracted irradiation, based on multiple and incomplete
+      repair processes. Part I. Derivation of equations
+    authors:
+      - family-names: Millar
+        given-names: W. T.
+      - family-names: Canney
+        given-names: P. A.
+    journal: International Journal of Radiation Biology
+    year: 1993
+    volume: 64
+    issue: 3
+    start: 275
+    end: 291
+    doi: 10.1080/09553009314551431
+    notes: >-
+      Equation 27 underlies bedrockSingleShot.py; equation 21 underlies
+      bedrockVoxel.py.
+
+  - type: article
+    title: >-
+      Radiation tolerance of rat spinal cord to pulsed dose rate (PDR-)
+      brachytherapy: the impact of differences in temporal dose distribution
+    authors:
+      - family-names: Pop
+        given-names: L. A.
+      - family-names: Millar
+        given-names: W. T.
+      - family-names: van der Plas
+        given-names: M.
+      - family-names: van der Kogel
+        given-names: A. J.
+    journal: Radiotherapy and Oncology
+    year: 2000
+    volume: 55
+    issue: 3
+    start: 301
+    end: 315
+    doi: 10.1016/S0167-8140(00)00205-X
+    notes: >-
+      Table 2 is the source of the default constants (alpha/beta 2.47, c 0.98,
+      repair half-lives 0.19 h and 2.16 h). Cite it when those constants are
+      used.
+
+  - type: article
+    title: >-
+      Modelling the influence of treatment time on the biological effectiveness
+      of single radiosurgery treatments: derivation of "protective" dose
+      modification factors
+    authors:
+      - family-names: Jones
+        given-names: B.
+      - family-names: Hopewell
+        given-names: J. W.
+    journal: British Journal of Radiology
+    year: 2019
+    volume: 92
+    issue: 1093
+    start: "20180111"
+    doi: 10.1259/bjr.20180111
+    notes: Equation A9 underlies bedrockApproximatedBed.py.

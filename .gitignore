@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Spreadsheet lock files
+~$*
+
+# Results written next to their inputs
+*_with_BED.xlsx
+*_with_BED.csv
+*_with_BED.tsv
+*_with_BED.txt
+bedrockVoxelResults.xlsx
+*_results.xlsx
+
+.DS_Store
+.idea/
+.vscode/
+bedrockLauncher.log
