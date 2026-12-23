@@ -1331,7 +1331,7 @@ def desktopEntry(listed=True):
     entry = '\n'.join(['[Desktop Entry]', 'Type=Application', 'Name=BEDROCK',
                        'Comment=Biologically Effective Dose Research & Open Computation Kit',
                        'Exec=' + exec_, 'Icon=' + os.path.join(HERE, 'assets', 'bedrockMark.png').replace('\\', '\\\\'),
-                       'Terminal=false', 'Categories=Science;MedicalSoftware;', 'StartupWMClass=Bedrock', ''])
+                       'Terminal=false', 'Categories=Science;', 'StartupWMClass=Bedrock', ''])
     folder = os.path.join(os.environ.get('XDG_DATA_HOME') or os.path.expanduser('~/.local/share'), 'applications')
     path = os.path.join(folder, 'bedrock.desktop')
     try:

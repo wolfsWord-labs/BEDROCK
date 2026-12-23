@@ -1,12 +1,12 @@
 <p align="center">
   <img src="assets/bedrockLogo.png" width="260"
-       alt="BEDROCK: Biologically Effective Dose Research and Open Computation Kit">
+       alt="BEDROCK: Biologically Effective Dose Research &amp; Open Computation Kit">
 </p>
 
 <h1 align="center">BEDROCK</h1>
 
 <p align="center">
-  <b>B</b>iological <b>E</b>ffective <b>D</b>ose
+  <b>B</b>iologically <b>E</b>ffective <b>D</b>ose
   <b>R</b>esearch &amp; <b>O</b>pen <b>C</b>omputation <b>K</b>it
 </p>
 
@@ -132,7 +132,7 @@ in temporal dose distribution. *Radiother Oncol.* 2000;55(3):301–15.
 
 Sozer A. BEDROCK: Biologically Effective Dose Research & Open Computation Kit,
 version 1.0.0 (software, AGPL-3.0-or-later). Zenodo; 2026.
-[doi:10.5281/zenodo.25533112](https://doi.org/10.5281/zenodo.25533112) The machine-readable form is in
+[doi:10.5281/zenodo.25533112](https://doi.org/10.5281/zenodo.25533112). The machine-readable form is in
 [`CITATION.cff`](CITATION.cff), which GitHub turns into a *Cite this repository*
 button.
 
@@ -347,7 +347,7 @@ Against sources independent of this code:
 | Module | Checked against | Agreement |
 |---|---|---|
 | `bedrockSingleShot.py` | Six BED values published by Tuleasca et al. (2020) | 0.052 % |
-| `bedrockSingleShot.py` | BED values of Sozer et al. (2026, *Beyond the physical dose*), confirmed independently by Prof. J. W. Hopewell with the original calculator of Dr. William T. Millar | confirmed |
+| `bedrockSingleShot.py` | BED values of Sozer et al. (2026, *Beyond the physical dose*), confirmed independently by Prof. J. W. Hopewell with the original calculator of Dr. William T. Millar (see the Acknowledgements of that paper) | confirmed |
 | `bedrockVoxel.py` | Equation (28) of Millar & Canney (1993), the two-shot case written out by the authors | 16 significant figures |
 | `bedrockVoxel.py` | The double integral over the dose-rate that equation (21) solves, computed numerically for five unequal shots, one of half a second | 10⁻⁷ |
 | `bedrockVoxel.py` | BED published by Hopewell et al. (2013), Table 4: three voxels of a three-iso-centre plan | depends on the unstated order of delivery; every order tabulated below |
@@ -506,6 +506,9 @@ outside the author's official duties and without the use of any employer's
 resources. The copyright belongs to the author. wolfsWord™_labs, under which it
 is published, is the author's own mark.
 
+Leksell Gamma Knife, Perfexion and Icon are trademarks of Elekta; BEDROCK is not
+affiliated with or endorsed by Elekta.
+
 ## Licence
 
 © 2026 Alperen Sözer.
@@ -517,8 +520,9 @@ its source. The same holds when a modified version, or a program BEDROCK is buil
 into, is offered to others as a network service: its users must be able to get
 its source.
 
-That means BEDROCK cannot be shipped inside a closed-source product or run inside
-a closed-source service. If that is what you need, a separate commercial licence
+That means BEDROCK cannot be shipped inside a closed-source product, and neither
+a modified version nor a program BEDROCK is built into can be offered as a
+closed-source service. If that is what you need, a separate commercial licence
 is available; see [`COMMERCIAL.md`](COMMERCIAL.md). Contributions: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 <p align="center">

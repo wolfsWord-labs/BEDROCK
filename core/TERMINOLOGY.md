@@ -157,8 +157,8 @@ A blank `interval` in a voxel file takes the gap written on the nearest shot
 above it; shots above the first written gap, and every shot of a file with no
 gap at all, take `defaultInterval`.
 
-These are the conventions the original published calculators used. Two ways to
-depart from them:
+These are the conventions of the calculators used in the studies the modules
+cite. Two ways to depart from them:
 
 1. For good, in `bedrockConfig.yaml`, or for one run on the command line:
    `--beamOnTimeUnit seconds`, `--intervalUnit hours`, …
